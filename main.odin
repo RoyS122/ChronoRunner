@@ -8,7 +8,7 @@ main :: proc() {
 
 	gamestate := e.GlobalGameState{
 		window_size = {1200, 600},
-		target_fps = 60,
+		target_fps = 0,
 	}
 
 	rl.InitWindow(gamestate.window_size.x, gamestate.window_size.y, "ChronoRun")
@@ -20,10 +20,6 @@ main :: proc() {
 	gamestate.atlas = make(map[string]e.Atlas);
 	gamestate.atlas["player"] = e.InitAtlas("assets/player/spr_player-sheet.png")
 	e.AddAnimation(&gamestate.atlas["player"], e.Animation{{0, 0}, {32, 32}, 5, 0.2, true}, "run");
-
-
-
-
 
 	for !rl.WindowShouldClose() && !gamestate.exitwd {
 		gamestate.dt = rl.GetFrameTime()
