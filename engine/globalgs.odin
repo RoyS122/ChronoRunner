@@ -15,7 +15,9 @@ GlobalGameState :: struct {
 
 	currentlevel: Level,
 	atlas: map[string]Atlas,
-		target_fps: i32,
+	target_fps: i32,
+
+
 }
 
 Save :: proc (gs: ^GlobalGameState) {

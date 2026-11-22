@@ -46,6 +46,7 @@ main :: proc() {
 		rl.DrawFPS(10, 10)
 		rl.EndDrawing()
 	}
+	e.Save(&gamestate);
 
 	for i in gamestate.atlas {
 		e.DestroyAtlas(&gamestate.atlas[i]);

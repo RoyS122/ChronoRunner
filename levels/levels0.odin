@@ -2,6 +2,11 @@ package levels
 
 import e"../engine"
 
+
+
+
+
+
 InitLevel0 :: proc (gs: ^e.GlobalGameState) -> (l: e.Level) {
 	l.gravity = 1800
 	l.player = e.PlayerInit(&gs.atlas["player"])
