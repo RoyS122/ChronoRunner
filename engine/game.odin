@@ -2,6 +2,8 @@ package engine
 import rl"vendor:raylib"
 GameUpdate :: proc (gs: ^GlobalGameState) {
 	PlayerUpdate(gs, &gs.currentlevel.player);
+
+
 };
 
 

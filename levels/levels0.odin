@@ -19,5 +19,7 @@ InitLevel0 :: proc (gs: ^e.GlobalGameState) -> (l: e.Level) {
 		target = {l.player.position.x, l.floor - e.GetPlayerSpriteSize(&l.player).y}
 	}
 
+	l.bestiary = {.ZombieRunner};
+
 	return
 }
