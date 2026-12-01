@@ -34,14 +34,19 @@ Level :: struct {
 
 
 StartRound :: proc (l: ^Level) {
-
+	l.round += 1;
+	for i in 0..< rand.uint_max(uint(l.max_added_per_round)) {
+		AddRandomEnnemy(l);
+	}
+	l.round_clock = 0;
+	l.running = true;
 }
 
-AddRandomEnemy :: proc ( l: ^Level) {
+AddRandomEnnemy :: proc ( l: ^Level) {
 	if len(l.bestiary) < 1 do return
 
 	s := Spawn {};
-	s.etype = u8(rand.int_max(len(l.bestiary)))
+	s.etype = u8(rand.uint_max(len(l.bestiary)))
 	max: f32 = l.targeted_level_duration;
 	if (l.round_duration < l.targeted_level_duration - MAX_RELATIVE_WAIT) {
 		max = l.round_duration + MAX_RELATIVE_WAIT;

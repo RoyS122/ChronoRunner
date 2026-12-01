@@ -38,6 +38,10 @@ PlayerUpdate:: proc(gs: ^GlobalGameState, p: ^Player) {
 	}
 
 	if rl.IsKeyPressed(.SPACE) {
+		if(gs.currentlevel.running == false) {
+			gs.currentlevel.running = true;
+		}
+
 		if (p.grounded) {
 			p.velocity.y -= p.jumpstrength;
 		}else{

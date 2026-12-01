@@ -2,11 +2,6 @@ package levels
 
 import e"../engine"
 
-
-
-
-
-
 InitLevel0 :: proc (gs: ^e.GlobalGameState) -> (l: e.Level) {
 	l.gravity = 1800
 	l.player = e.PlayerInit(&gs.atlas["player"])
@@ -18,7 +13,9 @@ InitLevel0 :: proc (gs: ^e.GlobalGameState) -> (l: e.Level) {
 		rotation = 0,
 		target = {l.player.position.x, l.floor - e.GetPlayerSpriteSize(&l.player).y}
 	}
-
+	l.targeted_level_duration = 20
+	l.round = 0;
+	l.max_added_per_round = 2;
 	l.bestiary = {.ZombieRunner};
 
 	return
