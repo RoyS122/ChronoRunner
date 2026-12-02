@@ -17,6 +17,8 @@ Ennemy :: struct {
 	position: [2]f32,
 	velocity: [2]f32,
 
+	tokill: bool,
+
 	grounded: bool,
 };
 
@@ -24,7 +26,7 @@ Ennemy :: struct {
 EnnemyInit :: proc(a: ^Atlas) -> (e: Ennemy){
 	e.atlas = a;
 	e.anim_state.name = "run";
-
+	e.velocity = {-100, 0}
 	return
 };
 
@@ -49,6 +51,14 @@ EnnemyDraw :: proc(gs: ^GlobalGameState, e: ^Ennemy) {
 		e.anim_state.timer -= anim.frame_duration;
 	}
 };
+
+EnnemyUpdate :: proc (gs: ^GlobalGameState, e: ^Ennemy) {
+	if(e.position.x + GetEnnemySize(e).x < 0) {
+		e.tokill = true;
+	}
+	e.position += e.velocity * gs.dt;
+}
+
 
 GetEnnemySize :: proc (e: ^Ennemy) -> [2]f32{
 	return e.atlas.anims[e.anim_state.name].frame_size
