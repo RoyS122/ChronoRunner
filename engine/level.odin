@@ -20,6 +20,7 @@ Level :: struct {
 	round: u16,
 	round_duration: f32,
 	round_clock: f32,
+	endround_countdown: f32,
 
 
 	targeted_level_duration: f32,
@@ -40,10 +41,11 @@ StartRound :: proc (l: ^Level) {
 		AddRandomEnnemy(l);
 	}
 
-
+	l.endround_countdown = 3;
 	l.nextspawns = 0;
 	l.round_clock = 0;
 	l.running = true;
+
 }
 
 AddRandomEnnemy :: proc ( l: ^Level) {

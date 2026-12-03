@@ -24,6 +24,14 @@ GameUpdate :: proc (gs: ^GlobalGameState) {
 			}
 			gs.currentlevel.nextspawns += 1;
 		};
+	}else{
+		if (len(gs.currentlevel.ennemies) == 0) {
+			gs.currentlevel.endround_countdown -= gs.dt;
+
+			if (gs.currentlevel.endround_countdown <= 0) {
+				gs.currentlevel.running = false
+			}
+		}
 	};
 
 
