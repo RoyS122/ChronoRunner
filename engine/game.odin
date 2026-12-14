@@ -53,7 +53,9 @@ GameUpdate :: proc (gs: ^GlobalGameState) {
 
 GameDraw :: proc (gs: ^GlobalGameState) {
 
+
 	rl.BeginMode2D(gs.currentlevel.camera);
+	DrawTM(&gs.currentlevel.tilemap);
 	PlayerDraw(gs, &gs.currentlevel.player);
 	for _, i in gs.currentlevel.ennemies {
 		EnnemyDraw(gs, &gs.currentlevel.ennemies[i]);

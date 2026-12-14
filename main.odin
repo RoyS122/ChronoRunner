@@ -24,6 +24,7 @@ main :: proc() {
 	gamestate.atlas["zombie"] = e.InitAtlas("assets/ennemy/spr_ennemy_runner.png")
 	e.AddAnimation(&gamestate.atlas["zombie"], e.Animation{{0, 0}, {32, 32}, 10, 0.4, true}, "run");
 
+	gamestate.atlas["W1"] = e.InitAtlas("assets/tilesetw1-Sheet.png")
 
 	for !rl.WindowShouldClose() && !gamestate.exitwd {
 		gamestate.dt = rl.GetFrameTime()

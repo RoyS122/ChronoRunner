@@ -11,6 +11,8 @@ Spawn :: struct {
 }
 
 Level :: struct {
+
+	tilemap: Tilemap,
 	floor: f32,
 	gravity: f32,
 	camera: rl.Camera2D,
