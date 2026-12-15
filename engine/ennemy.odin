@@ -53,6 +53,7 @@ EnnemyDraw :: proc(gs: ^GlobalGameState, e: ^Ennemy) {
 };
 
 EnnemyUpdate :: proc (gs: ^GlobalGameState, e: ^Ennemy) {
+	e.velocity = {-100 - gs.currentlevel.player.nominal_speed, 0}
 	if(e.position.x + GetEnnemySize(e).x < 0) {
 		e.tokill = true;
 	}

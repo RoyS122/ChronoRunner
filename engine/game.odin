@@ -30,11 +30,16 @@ GameUpdate :: proc (gs: ^GlobalGameState) {
 
 			if (gs.currentlevel.endround_countdown <= 0) {
 				gs.currentlevel.running = false
+				for _, ind in gs.currentlevel.tilemaps {
+					ResetTM(&gs.currentlevel.tilemaps[ind]);
+				}
 			}
 		}
 	};
 
-
+	for _, ind in gs.currentlevel.tilemaps {
+		UpdateTM(gs, &gs.currentlevel.tilemaps[ind]);
+	}
 
 	PlayerUpdate(gs, &gs.currentlevel.player);
 
@@ -55,7 +60,10 @@ GameDraw :: proc (gs: ^GlobalGameState) {
 
 
 	rl.BeginMode2D(gs.currentlevel.camera);
-	DrawTM(&gs.currentlevel.tilemap);
+	for _, ind in gs.currentlevel.tilemaps {
+		DrawTM(gs, &gs.currentlevel.tilemaps[ind]);
+	}
+
 	PlayerDraw(gs, &gs.currentlevel.player);
 	for _, i in gs.currentlevel.ennemies {
 		EnnemyDraw(gs, &gs.currentlevel.ennemies[i]);

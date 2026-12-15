@@ -8,7 +8,7 @@ main :: proc() {
 
 	gamestate := e.GlobalGameState{
 		window_size = {1200, 600},
-		target_fps = 0,
+		target_fps = 200,
 	}
 
 	rl.InitWindow(gamestate.window_size.x, gamestate.window_size.y, "ChronoRun")

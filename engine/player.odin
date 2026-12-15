@@ -15,9 +15,12 @@ Player :: struct {
 	grounded: bool,
 	jumpbuff: f32,
 	jumpstrength: f32,
+
+	nominal_speed: f32, // Pixel/Second
 };
 
 PlayerInit :: proc(a: ^Atlas) -> (p: Player){
+	p.nominal_speed = 50;
 	p.atlas = a;
 	p.anim_state.name = "run";
 	p.jumpstrength = 700;

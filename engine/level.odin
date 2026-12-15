@@ -12,7 +12,7 @@ Spawn :: struct {
 
 Level :: struct {
 
-	tilemap: Tilemap,
+	tilemaps: []Tilemap,
 	floor: f32,
 	gravity: f32,
 	camera: rl.Camera2D,

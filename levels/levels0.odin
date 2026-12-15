@@ -21,53 +21,93 @@ InitLevel0 :: proc (gs: ^e.GlobalGameState) -> (l: e.Level) {
 	l.max_added_per_round = 2;
 	l.bestiary = {.ZombieRunner};
 
-	l.tilemap = InitMap(&gs.atlas["W1"], {30, 20})
-	l.tilemap.position = {300, l.floor - f32(6 * l.tilemap.tilesize.y) - 10}
+
+	tilesize: [2]i32 = {32, 32}
+
+	l.tilemaps = InitMap(&gs.atlas["W1"], {i32(30 * l.player.nominal_speed * f32(tilesize.x)) , 12})
+
+	l.tilemaps[0].position = {300, l.floor - f32(8 * l.tilemaps[0].tilesize.y) - 10}
+	l.tilemaps[0].autoscroll_speed = {-1 * (l.player.nominal_speed/3), 0};
+	l.tilemaps[1].position = {300, l.floor - f32(8 * l.tilemaps[1].tilesize.y) - 10}
+	l.tilemaps[1].autoscroll_speed = {-1 * l.player.nominal_speed, 0}
 	return
 }
 
 
 @(private)
-InitMap :: proc (atlas: ^e.Atlas, mapsize: [2]i32) -> (t: e.Tilemap) {
-	floor_y := 6;
+InitMap :: proc (atlas: ^e.Atlas, mapsize: [2]i32) -> (tms: []e.Tilemap) {
+
+	background_size_factor: i32 = 3;
+
+	tground: e.Tilemap = {}
+	tbackground: e.Tilemap = {}
+
+	floor_y := 8;
+
+	sky_range: [2]i32 = {2, 4};;
 
 	deepdirt_range: [2]i32 = {10, 12};
 	middirt_range: [2]i32 = {5, 7};
 	surfacedirt_range: [2]i32 = {0, 2};
-	t.atlas = atlas
- 	t.mapsize = mapsize;
-  	t.tilesize = {32, 32};
-	t.tiles = make([][]i32, mapsize.y)
-	for _, y in t.tiles {
-		t.tiles[y] = make([]i32, mapsize.x);
+
+	tground.atlas = atlas
+	tbackground.atlas = atlas
+
+	tground.mapsize = mapsize;
+	tbackground.mapsize = {mapsize.x / background_size_factor, mapsize.y};
+
+	tground.tilesize = {32, 32};
+	tbackground.tilesize = {32, 32};
+
+	tbackground.tiles = make([][]i32, tbackground.mapsize.y)
+	for _, y in tbackground.tiles {
+		tbackground.tiles[y] = make([]i32, tbackground.mapsize.x);
+		if(floor_y >= y) {
+			for _, s in tbackground.tiles[y] {
+				tbackground.tiles[y][s] = rand.int32_range(sky_range.x, sky_range.y);
+			}
+			continue;
+		}
+		break;
+	}
+
+
+	tground.tiles = make([][]i32, tground.mapsize.y)
+	for _, y in tground.tiles {
+		tground.tiles[y] = make([]i32, tground.mapsize.x);
 		if(floor_y > y) {
-			for _, s in t.tiles[y] {
-				t.tiles[y][s] = -1;
+			for _, s in tground.tiles[y] {
+				tground.tiles[y][s] = -1;
 			}
 			continue;
 		}
 
 		if (floor_y + 1 < y) {
-			for _, s in t.tiles[y] {
-				t.tiles[y][s] = rand.int32_range(deepdirt_range.x, deepdirt_range.y);
+			for _, s in tground.tiles[y] {
+				tground.tiles[y][s] = rand.int32_range(deepdirt_range.x, deepdirt_range.y);
 			}
 			continue;
 		}
 
 		if (floor_y + 1 == y) {
-			for _, s in t.tiles[y] {
-				t.tiles[y][s] = rand.int32_range(middirt_range.x, middirt_range.y);
+			for _, s in tground.tiles[y] {
+				tground.tiles[y][s] = rand.int32_range(middirt_range.x, middirt_range.y);
 			}
 			continue;
 		}
 
 		if (floor_y == y) {
 			fmt.println("y: ", y)
-			for _, s in t.tiles[y] {
-				t.tiles[y][s] = rand.int32_range(surfacedirt_range.x, surfacedirt_range.y);
+			for _, s in tground.tiles[y] {
+				tground.tiles[y][s] = rand.int32_range(surfacedirt_range.x, surfacedirt_range.y);
 			}
 		}
 
 	}
+
+	tms = make([]e.Tilemap, 2)
+	tms[0] = tbackground
+	tms[1] = tground
 	return;
+
 }
