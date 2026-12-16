@@ -27,7 +27,7 @@ InitLevel0 :: proc (gs: ^e.GlobalGameState) -> (l: e.Level) {
 	l.tilemaps = InitMap(&gs.atlas["W1"], {i32(30 * l.player.nominal_speed * f32(tilesize.x)) , 12})
 
 	l.tilemaps[0].position = {300, l.floor - f32(8 * l.tilemaps[0].tilesize.y) - 10}
-	l.tilemaps[0].autoscroll_speed = {-1 * (l.player.nominal_speed/3), 0};
+	l.tilemaps[0].autoscroll_speed = {-1 * (l.player.nominal_speed * 0.25), 0};
 	l.tilemaps[1].position = {300, l.floor - f32(8 * l.tilemaps[1].tilesize.y) - 10}
 	l.tilemaps[1].autoscroll_speed = {-1 * l.player.nominal_speed, 0}
 	return
@@ -44,10 +44,14 @@ InitMap :: proc (atlas: ^e.Atlas, mapsize: [2]i32) -> (tms: []e.Tilemap) {
 
 	floor_y := 8;
 
-	sky_range: [2]i32 = {2, 4};;
+	midsky := 4
 
-	deepdirt_range: [2]i32 = {10, 12};
-	middirt_range: [2]i32 = {5, 7};
+	skylow_range: [2]i32 = {13, 14};
+	skyhigh_range: [2]i32 = {16, 17};
+	sky_transition_range: [2]i32 = {14, 16};
+
+	deepdirt_range: [2]i32 = {4, 6};
+	middirt_range: [2]i32 = {2, 4};
 	surfacedirt_range: [2]i32 = {0, 2};
 
 	tground.atlas = atlas
@@ -62,9 +66,21 @@ InitMap :: proc (atlas: ^e.Atlas, mapsize: [2]i32) -> (tms: []e.Tilemap) {
 	tbackground.tiles = make([][]i32, tbackground.mapsize.y)
 	for _, y in tbackground.tiles {
 		tbackground.tiles[y] = make([]i32, tbackground.mapsize.x);
-		if(floor_y >= y) {
+		if(midsky > y) {
 			for _, s in tbackground.tiles[y] {
-				tbackground.tiles[y][s] = rand.int32_range(sky_range.x, sky_range.y);
+				tbackground.tiles[y][s] = rand.int32_range(skyhigh_range.x, skyhigh_range.y);
+			}
+			continue;
+		}
+		if(midsky == y) {
+			for _, s in tbackground.tiles[y] {
+				tbackground.tiles[y][s] = rand.int32_range(sky_transition_range.x, sky_transition_range.y);
+			}
+			continue;
+		}
+		if(midsky < y) {
+			for _, s in tbackground.tiles[y] {
+				tbackground.tiles[y][s] = rand.int32_range(skylow_range.x, skylow_range.y);
 			}
 			continue;
 		}

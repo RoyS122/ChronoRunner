@@ -72,11 +72,11 @@ GameDraw :: proc (gs: ^GlobalGameState) {
 
 	if(gs.currentlevel.running) {
 		clock := fmt.ctprintf("Time : %f", gs.currentlevel.round_clock);
-		if (len(gs.currentlevel.ennemies) > 0) {
-		ennemies := fmt.ctprintf("Ennemies : %d", gs.currentlevel.ennemies[0].position);
-	rl.DrawText(ennemies, 300, 200, 40, rl.GREEN);
-		}
-		rl.DrawText(clock, 300, 100, 40, rl.GREEN);
+	// 	if (len(gs.currentlevel.ennemies) > 0) {
+	// 	// ennemies := fmt.ctprintf("Ennemies : %d", gs.currentlevel.ennemies[0].position);
+	// // rl.DrawText(ennemies, 300, 200, 40, rl.GREEN);
+	// 	}
+		rl.DrawText(clock, 1000, 15, 20, rl.DARKGREEN);
 
 	};
 

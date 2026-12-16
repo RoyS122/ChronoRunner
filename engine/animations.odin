@@ -24,6 +24,7 @@ AnimState :: struct {
 InitAtlas :: proc (text_path: cstring) -> (a: Atlas) {
 	a.texture = rl.LoadTexture(text_path)
 	a.anims = make(map[string]Animation)
+	// rl.SetTextureFilter(a.texture, .POINT)
 	return
 }
 

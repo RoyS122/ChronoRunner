@@ -11,11 +11,11 @@ main :: proc() {
 		target_fps = 200,
 	}
 
+
 	rl.InitWindow(gamestate.window_size.x, gamestate.window_size.y, "ChronoRun")
 	defer rl.CloseWindow()
 
 	rl.SetTargetFPS(gamestate.target_fps)
-
 
 	gamestate.atlas = make(map[string]e.Atlas);
 	gamestate.atlas["player"] = e.InitAtlas("assets/player/spr_player-sheet.png")

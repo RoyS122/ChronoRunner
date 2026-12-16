@@ -17,6 +17,7 @@ Tilemap :: struct {
 DrawTM :: proc (gs: ^GlobalGameState, t: ^Tilemap) {
 	if len(t.tiles) == 0 || t.mapsize.x <= 0 || t.mapsize.y <= 0 do return
 
+	render_offset: [2]f32 = { math.round(t.offset.x * 10 ) / 10, math.floor(t.offset.y * 10) / 10  };
 	ts_size: [2]i32 = {t.atlas.texture.width, t.atlas.texture.height} / t.tilesize
 	origin := t.position + t.offset
 
@@ -46,26 +47,34 @@ DrawTM :: proc (gs: ^GlobalGameState, t: ^Tilemap) {
 				continue;
 			}
 			tilepos := ([2]i32)([2]int{tx, ty})
-			rl.DrawTextureRec(
-			t.atlas.texture,
-			{
-				f32(ind % ts_size.x * t.tilesize.x),
-				f32(ind / ts_size.x * t.tilesize.y),
-				f32(t.tilesize.x),
-				f32(t.tilesize.y)
-			},
-			t.position + ([2]f32)(tilepos * t.tilesize) + t.offset,
-			rl.WHITE
-			)
+			pos: [2]f32 = 	t.position + ([2]f32)(tilepos * t.tilesize) + render_offset;
+
+			src := rl.Rectangle{
+						x      = f32(ind % ts_size.x * t.tilesize.x),
+						y      = f32(ind / ts_size.x * t.tilesize.y),
+						width  = f32(t.tilesize.x),
+						height = f32(t.tilesize.y),
+			}
+
+			dest := rl.Rectangle{
+				x      = pos.x,
+				y      = pos.y,
+				width  = f32(t.tilesize.x),
+				height = f32(t.tilesize.y),
+			}
+
+			rl.DrawTexturePro(t.atlas.texture, src, dest, {0, 0}, 0, rl.WHITE)
 
 		}
 	}
 }
 
 UpdateTM :: proc (gs: ^GlobalGameState, t: ^Tilemap) {
-		if(gs.currentlevel.running) {
-			t.offset += t.autoscroll_speed * gs.dt;
-		}
+
+	if(gs.currentlevel.running) {
+		t.offset += t.autoscroll_speed * gs.dt;
+	}
+
 }
 
 ResetTM :: proc (t: ^Tilemap) {
