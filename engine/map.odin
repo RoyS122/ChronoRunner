@@ -83,9 +83,14 @@ ResetTM :: proc (t: ^Tilemap) {
 
 
 
-
 Props :: struct {
 	atlas: ^Atlas,
 	anim_state: AnimState,
 	pos: [2]f32,
+	autoscroll_speed: [2]f32,
 }
+
+
+DrawProps :: proc (gs: ^GlobalGameState, p: ^Props) {
+
+};

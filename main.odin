@@ -25,6 +25,7 @@ main :: proc() {
 	e.AddAnimation(&gamestate.atlas["zombie"], e.Animation{{0, 0}, {32, 32}, 10, 0.4, true}, "run");
 
 	gamestate.atlas["W1"] = e.InitAtlas("assets/tilesetw1-Sheet.png")
+	e.AddAnimation(&gamestate.atlas["W1"], e.Animation{{160, 224}, {64, 96}, 1, 1, false}, "idle")
 
 	for !rl.WindowShouldClose() && !gamestate.exitwd {
 		gamestate.dt = rl.GetFrameTime()
